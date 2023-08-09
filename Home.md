@@ -1,3 +1,3 @@
 Welcome to the kube-nuke wiki!
 
-[Manual Removal]()
+[Manual Removal](Cleanup-after-removal-of-deployment)
