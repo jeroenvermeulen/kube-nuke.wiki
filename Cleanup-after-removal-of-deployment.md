@@ -3,8 +3,9 @@
 SEARCH=__name__
 helm  list  -A  |  grep  "${SEARCH}"
 ```
+The order matters, so try each one till an uninstall succeeds.
 ```bash
-helm  uninstall  -n __namespace__  __release_name__
+helm  uninstall  -n __namespace__   __release_name__  --no-hooks
 ```
 
 ### Resources
