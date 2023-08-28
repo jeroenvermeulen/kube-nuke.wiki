@@ -17,6 +17,7 @@ kubectl  get  -A  all,ingress,clusterrolebinding,clusterrole,customresourcedefin
 #### Delete resources
 ```bash
 SEARCH=__name__
+kubectl  get  -A  all,ingress,clusterrolebinding,clusterrole,customresourcedefinition,mutatingwebhookconfigurations,validatingwebhookconfigurations,apiservice,namespace,configmaps  -o name  |  grep "${SEARCH}"  |  xargs -n1 -t  kubectl patch -p '{"metadata":{"finalizers":null}}' --type=merge
 kubectl  get  -A  all,ingress,clusterrolebinding,clusterrole,customresourcedefinition,mutatingwebhookconfigurations,validatingwebhookconfigurations,apiservice,namespace,configmaps  -o name  |  grep "${SEARCH}"  |  xargs  -t  kubectl delete --force
 ```
 
