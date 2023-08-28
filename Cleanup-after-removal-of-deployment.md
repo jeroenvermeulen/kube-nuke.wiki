@@ -21,6 +21,22 @@ kubectl  get  -A  all,ingress,clusterrolebinding,clusterrole,customresourcedefin
 kubectl  get  -A  all,ingress,clusterrolebinding,clusterrole,customresourcedefinition,mutatingwebhookconfigurations,validatingwebhookconfigurations,apiservice,namespace,configmaps  -o name  |  grep "${SEARCH}"  |  xargs  -t  kubectl delete --force
 ```
 
+### API Resources in Namespace
+#### List 
+```
+DEL_NAMESPACE=__delete_me__
+kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get --show-kind --ignore-not-found -n "${DEL_NAMESPACE}"
+```
+#### Delete
+```
+DEL_NAMESPACE=__delete_me__
+for RESOURCE in $( kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get --show-kind --ignore-not-found -n "${DEL_NAMESPACE}" -o name); do
+  echo "== ${RESOURCE} =="
+  kubectl patch -n "${DEL_NAMESPACE}"  -p '{"metadata":{"finalizers":null}}' --type=merge  "${RESOURCE}"
+  kubectl delete -n "${DEL_NAMESPACE}"  "${RESOURCE}"  --force 
+done
+```
+
 ### API Resources
 #### List custom API resources
 ```bash
